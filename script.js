@@ -84,6 +84,42 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
+    // ======================================
+    // Theme switch (System / Light / Dark)
+    // ======================================
+
+    const THEME_KEY = 'cauygibson.theme';
+    const themeButtons = document.querySelectorAll('[data-theme-choice]');
+
+    const markTheme = (choice) => {
+        themeButtons.forEach(button => {
+            button.setAttribute('aria-pressed', String(button.dataset.themeChoice === choice));
+        });
+    };
+
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) { }
+    markTheme(savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'system');
+
+    themeButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const choice = button.dataset.themeChoice;
+
+            if (choice === 'system') {
+                delete document.documentElement.dataset.theme;
+            } else {
+                document.documentElement.dataset.theme = choice;
+            }
+
+            try {
+                if (choice === 'system') localStorage.removeItem(THEME_KEY);
+                else localStorage.setItem(THEME_KEY, choice);
+            } catch (e) { }
+
+            markTheme(choice);
+        });
+    });
+
     const year = document.getElementById('copyright-year');
 
     if (year) {
