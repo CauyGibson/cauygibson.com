@@ -30,6 +30,30 @@ async function loadComponent(id, file) {
 
 
 // ======================================
+// Missing images
+// ======================================
+// Gallery images that fail to load are taken out of the page
+// (only in the browser, the HTML is unchanged) so visitors
+// don't see broken-image icons.
+
+function dropBrokenImage(img) {
+    if (img && img.closest('.project-gallery')) {
+        img.remove();
+    }
+}
+
+document.addEventListener('error', (e) => {
+    if (e.target instanceof HTMLImageElement) {
+        dropBrokenImage(e.target);
+    }
+}, true);
+
+
+const reduceMotion =
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+// ======================================
 // Main Initialization
 // ======================================
 
@@ -45,6 +69,26 @@ document.addEventListener('DOMContentLoaded', async () => {
         loadComponent("lightbox-container", "/includes/lightbox.html")
 
     ]);
+
+
+    // ======================================
+    // Current page in the navigation
+    // ======================================
+
+    const currentPage =
+        location.pathname.split('/').pop() || 'index.html';
+
+    document.querySelectorAll('.siteNav a, .navDropdown a').forEach(link => {
+        if (link.getAttribute('href') === currentPage) {
+            link.setAttribute('aria-current', 'page');
+        }
+    });
+
+    const year = document.getElementById('copyright-year');
+
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
 
 
     // ======================================
@@ -68,19 +112,49 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     });
 
+
     // ======================================
     // Infinite auto-scroll
     // ======================================
+    // Galleries sit inside collapsed cards, so each one is set up
+    // the first time its card is opened and its images have loaded.
+
     const galleries = document.querySelectorAll('.project-gallery');
 
     galleries.forEach(gallery => {
+
+        gallery.querySelectorAll('img').forEach(img => {
+            img.tabIndex = 0;
+
+            if (img.complete && img.naturalWidth === 0 && img.getAttribute('loading') !== 'lazy') {
+                dropBrokenImage(img);
+            }
+        });
+
         let isDown = false;
         let isPausedByDrag = false; // Tracks the 3-second delay state
         let scrollTimeout;          // Holds the timer ID
         let startX;
         let scrollLeft;
+        let started = false;
 
-        requestAnimationFrame(() => {
+        const waitForImages = () => Promise.all(
+            Array.from(gallery.querySelectorAll('img')).map(img =>
+                img.complete
+                    ? Promise.resolve()
+                    : new Promise(resolve => {
+                        img.addEventListener('load', resolve, { once: true });
+                        img.addEventListener('error', resolve, { once: true });
+                    })
+            )
+        );
+
+        const startLoop = async () => {
+            if (started || reduceMotion) return;
+            started = true;
+
+            await waitForImages();
+
             const shouldLoop = gallery.scrollWidth > gallery.clientWidth;
             if (!shouldLoop) return;
 
@@ -88,11 +162,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             const originals = Array.from(gallery.children);
             originals.forEach(img => {
-                gallery.appendChild(img.cloneNode(true));
+                const clone = img.cloneNode(true);
+                clone.tabIndex = -1;
+                clone.setAttribute('aria-hidden', 'true');
+                clone.loading = 'eager';
+                gallery.appendChild(clone);
             });
 
             setInterval(() => {
-                // Pause if hovering, actively dragging, OR during the 3-second recovery delay
+                // Skip while hidden, hovered, dragged, or in the 3-second pause after a drag
+                if (gallery.offsetParent === null) return;
                 if (gallery.matches(':hover') || isDown || isPausedByDrag) return;
 
                 gallery.scrollLeft += 1;
@@ -101,13 +180,26 @@ document.addEventListener('DOMContentLoaded', async () => {
                     gallery.scrollLeft = 0;
                 }
             }, 30);
-        });
+        };
+
+        const card = gallery.closest('details');
+
+        if (card) {
+            card.addEventListener('toggle', () => {
+                if (card.open) startLoop();
+            });
+
+            if (card.open) startLoop();
+        } else {
+            startLoop();
+        }
 
         // Helper function to handle the 3-second pause after drag ends
         const startPauseTimer = () => {
             if (!isDown) return; // Only trigger if they were actually dragging
             isDown = false;
             isPausedByDrag = true;
+            gallery.classList.remove('active');
 
             // Clear any old, overlapping timers
             clearTimeout(scrollTimeout);
@@ -140,6 +232,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     });
 
+
     // ======================================
     // Lightbox Viewer
     // ======================================
@@ -153,112 +246,93 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('lightbox-img');
 
     const closeBtn =
-        document.querySelector('.lightbox-close');
+        lightbox.querySelector('.lightbox-close');
 
     const nextBtn =
-        document.querySelector('.lightbox-next');
+        lightbox.querySelector('.lightbox-next');
 
     const prevBtn =
-        document.querySelector('.lightbox-prev');
+        lightbox.querySelector('.lightbox-prev');
 
     let currentGallery = [];
     let currentIndex = 0;
+    let lastFocused = null;
+
+    const show = () => {
+        const img = currentGallery[currentIndex];
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+    };
+
+    const open = (img) => {
+
+        const gallery =
+            img.closest('.project-gallery');
+
+        // Ignore the copies made for the endless scroll
+        currentGallery =
+            Array.from(
+                gallery.querySelectorAll('img:not([aria-hidden="true"])')
+            );
+
+        const original =
+            currentGallery.find(item => item.src === img.src) || img;
+
+        currentIndex =
+            Math.max(0, currentGallery.indexOf(original));
+
+        lastFocused = document.activeElement;
+        show();
+        lightbox.classList.add('active');
+        closeBtn?.focus();
+    };
+
+    const close = () => {
+        lightbox.classList.remove('active');
+        lastFocused?.focus?.();
+    };
+
+    const step = (delta) => {
+        if (!currentGallery.length) return;
+        currentIndex =
+            (currentIndex + delta + currentGallery.length) % currentGallery.length;
+        show();
+    };
 
 
-    // Open image
+    // Open image (click, or Enter/Space when focused)
 
     document.addEventListener('click', (e) => {
 
         const img = e.target.closest('.project-gallery img');
 
-        if (!img) return;
-
-        const gallery =
-            img.closest('.project-gallery');
-
-        currentGallery =
-            Array.from(
-                gallery.querySelectorAll('img')
-            );
-
-        currentIndex =
-            currentGallery.indexOf(img);
-
-        lightboxImg.src = img.src;
-
-        lightbox.classList.add('active');
+        if (img) open(img);
 
     });
 
-    // Close
+    document.addEventListener('keydown', (e) => {
 
-    if (closeBtn) {
+        const img = e.target.closest?.('.project-gallery img');
 
-        closeBtn.addEventListener('click', () => {
+        if (img && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            open(img);
+        }
 
-            lightbox.classList.remove('active');
+    });
 
-        });
-
-    }
+    closeBtn?.addEventListener('click', close);
+    nextBtn?.addEventListener('click', () => step(1));
+    prevBtn?.addEventListener('click', () => step(-1));
 
 
     // Click outside
 
     lightbox.addEventListener('click', (e) => {
 
-        if (e.target === lightbox) {
-
-            lightbox.classList.remove('active');
-
-        }
+        if (e.target === lightbox) close();
 
     });
-
-
-    // Next
-
-    if (nextBtn) {
-
-        nextBtn.addEventListener('click', () => {
-
-            currentIndex++;
-
-            if (currentIndex >= currentGallery.length) {
-
-                currentIndex = 0;
-
-            }
-
-            lightboxImg.src =
-                currentGallery[currentIndex].src;
-
-        });
-
-    }
-
-
-    // Previous
-
-    if (prevBtn) {
-
-        prevBtn.addEventListener('click', () => {
-
-            currentIndex--;
-
-            if (currentIndex < 0) {
-
-                currentIndex =
-                    currentGallery.length - 1;
-
-            }
-
-            lightboxImg.src =
-                currentGallery[currentIndex].src;
-
-        });
-
-    }
 
 
     // Keyboard support
@@ -267,23 +341,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         if (!lightbox.classList.contains('active')) return;
 
-        if (e.key === 'Escape') {
+        if (e.key === 'Escape') close();
 
-            lightbox.classList.remove('active');
+        if (e.key === 'ArrowRight') step(1);
 
-        }
-
-        if (e.key === 'ArrowRight') {
-
-            nextBtn?.click();
-
-        }
-
-        if (e.key === 'ArrowLeft') {
-
-            prevBtn?.click();
-
-        }
+        if (e.key === 'ArrowLeft') step(-1);
 
     });
 
