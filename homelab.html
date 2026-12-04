@@ -1,8 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cauy Gibson | Homelab</title>
     <meta name="apple-mobile-web-app-title" content="Cauy Gibson">
-    <meta name="description"
-        content="Computer Engineering graduate with experience in Linux administration, virtualization, networking, homelab infrastructure, hardware troubleshooting, and self-hosted services.">
+    <meta name="description" content="Cauy Gibson's homelab: Proxmox virtualization, TrueNAS storage, networking and remote access, and self-hosted game servers.">
     <meta name="author" content="Cauy Gibson">
     <meta name="keywords"
         content="Cauy Gibson, Linux, Proxmox, TrueNAS, Homelab, Networking, System Administration, IT Support, Virtualization, Jellyfin">
@@ -13,16 +17,20 @@
     <link rel="shortcut icon" href="images/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#080b11" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+    <script>try{var t=localStorage.getItem('cauygibson.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 
 <body>
 
-    <div id="header"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <div id="navbar"></div>
 
-    <main>
+    <div id="header"></div>
+
+    <main id="main">
 
         <div class="container">
 
@@ -51,18 +59,15 @@
 
                     <div class="gallery-wrapper">
                         <div class="project-gallery" data-project="proxmox">
-                            <img src="images/proxmox1.jpg">
-                            <img src="images/proxmox2.png">
+                            <img src="images/web/proxmox1.jpg" alt="Proxmox virtualization host hardware" width="1600" height="1452" loading="lazy" decoding="async">
+                            <img src="images/proxmox2.png" alt="Proxmox web interface showing virtual machines" width="1919" height="958" loading="lazy" decoding="async">
                         </div>
                     </div>
 
                 </div>
 
             </details>
-
-            <br>
-
-            <details class="expand-card">
+<details class="expand-card">
 
                 <summary>TrueNAS Scale Storage Server</summary>
 
@@ -94,18 +99,15 @@
 
                     <div class="gallery-wrapper">
                         <div class="project-gallery" data-project="truenas">
-                            <img src="images/truenas1.png">
-                            <img src="images/truenas2.png">
+                            <img src="images/truenas1.png" alt="TrueNAS Scale storage dashboard" width="1919" height="992" loading="lazy" decoding="async">
+                            <img src="images/truenas2.png" alt="TrueNAS Scale applications page" width="1919" height="990" loading="lazy" decoding="async">
                         </div>
                     </div>
 
                 </div>
 
             </details>
-
-            <br>
-
-            <details class="expand-card">
+<details class="expand-card">
 
                 <summary>Networking & Remote Access</summary>
 
@@ -128,20 +130,17 @@
 
                     <div class="gallery-wrapper">
                         <div class="project-gallery" data-project="network">
-                            <img src="images/networkdiagram.png">
-                            <img src="images/virtualizationdiagram.png">
-                            <img src="images/serviceflowdiagram.png">
-                            <img src="images/nginxproxy.png">
+                            <img src="images/networkdiagram.png" alt="Home network diagram" width="1701" height="1221" loading="lazy" decoding="async">
+                            <img src="images/web/virtualizationdiagram.png" alt="Virtualization layout diagram" width="358" height="1600" loading="lazy" decoding="async">
+                            <img src="images/serviceflowdiagram.png" alt="Diagram of how requests flow to self-hosted services" width="1081" height="727" loading="lazy" decoding="async">
+                            <img src="images/nginxproxy.png" alt="Nginx Proxy Manager proxy host list" width="1919" height="991" loading="lazy" decoding="async">
                         </div>
                     </div>
 
                 </div>
 
             </details>
-
-            <br>
-
-            <details class="expand-card">
+<details class="expand-card">
 
                 <summary>Game Servers</summary>
 
@@ -179,3 +178,5 @@
     <script src="script.js"></script>
 
 </body>
+
+</html>

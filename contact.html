@@ -1,8 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cauy Gibson | Contact</title>
     <meta name="apple-mobile-web-app-title" content="Cauy Gibson">
-    <meta name="description"
-        content="Computer Engineering graduate with experience in Linux administration, virtualization, networking, homelab infrastructure, hardware troubleshooting, and self-hosted services.">
+    <meta name="description" content="How to contact Cauy Gibson by email or LinkedIn.">
     <meta name="author" content="Cauy Gibson">
     <meta name="keywords"
         content="Cauy Gibson, Linux, Proxmox, TrueNAS, Homelab, Networking, System Administration, IT Support, Virtualization, Jellyfin">
@@ -13,29 +17,42 @@
     <link rel="shortcut icon" href="images/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#080b11" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+    <script>try{var t=localStorage.getItem('cauygibson.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 
 <body>
 
-    <div id="header"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <div id="navbar"></div>
 
-    <main>
+    <div id="header"></div>
+
+    <main id="main">
 
         <div class="container">
             <h2>Contact</h2>
 
-            <p>Email: cauydgibson@gmail.com</p>
+            <div class="card">
+                <ul class="info-list">
+                    <li>
+                        <span>Email</span>
+                        <strong><a href="mailto:cauydgibson@gmail.com">cauydgibson@gmail.com</a></strong>
+                    </li>
 
-            <p>LinkedIn:
-                <a href="https://linkedin.com/in/cauygibson">
-                    linkedin.com/in/cauygibson
-                </a>
-            </p>
+                    <li>
+                        <span>LinkedIn</span>
+                        <strong><a href="https://linkedin.com/in/cauygibson" target="_blank" rel="noopener noreferrer">linkedin.com/in/cauygibson</a></strong>
+                    </li>
 
-            <p>Location: Huber Heights, Ohio</p>
+                    <li>
+                        <span>Location</span>
+                        <strong>Huber Heights, Ohio</strong>
+                    </li>
+                </ul>
+            </div>
         </div>
 
     </main>
@@ -45,3 +62,5 @@
     <script src="script.js"></script>
 
 </body>
+
+</html>
