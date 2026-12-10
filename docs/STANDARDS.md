@@ -76,8 +76,9 @@ All four sites share one look, defined in **`vaultcauy-theme.css`** (master copy
 
 ## Code
 
-- **Web apps are TypeScript.** VaultCauy runs with `strict` off for now; tighten
-  it file by file. Don't add new `.js` files to either Next.js app.
+- **Web apps are TypeScript** with `"strict": true` in both Next.js apps. Keep it
+  on: declare types (from Prisma's generated types where the data comes from the
+  database) rather than using `any`. Don't add new `.js` files to either app.
 - **No backup copies in the repo or on the servers** (`*.bak`, `*.before-*`,
   `*.backup-*`, `old.*`). Git history is the backup.
 - Delete unused files and code rather than leaving them "just in case".
