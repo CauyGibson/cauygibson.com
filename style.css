@@ -1,92 +1,35 @@
 /* ======================================
-   Design tokens (matched to VaultCauy.com)
-   Dark by default; light when the device prefers light, or when the
-   footer switch sets html[data-theme="light" | "dark"].
+   Design tokens
+   The colours, font and corner sizes come from vaultcauy-theme.css, the
+   theme shared with VaultCauy, Job Vault and the Watchdog. That file also
+   switches between dark and light (device setting or the footer switch).
    ====================================== */
 
 :root {
-    color-scheme: dark;
-
-    --bg: #080b11;
-    --bg-glow: #172033;
-    --surface: #10151e;
-    --surface-strong: #1d2634;
-    --hover: #161d28;
-    --border: #222b39;
-    --border-strong: #303a4b;
-    --divider: #202735;
-    --header-bg: rgba(8, 12, 18, 0.95);
-    --shadow: rgba(0, 0, 0, 0.45);
-
-    --hero-border: #232c3a;
-    --hero-from: rgba(34, 48, 72, 0.8);
-    --hero-to: rgba(15, 20, 29, 0.9);
-
-    --text: #f4f7fb;
-    --text-soft: #9ba7b8;
-    --text-muted: #8491a4;
-    --text-button: #bec7d4;
-    --eyebrow: #8297b9;
-
-    --button-bg: #e8edf5;
-    --button-text: #11151c;
-    --button-hover: #ffffff;
-
-    --radius-card: 14px;
-    --radius-hero: 20px;
-    --radius-button: 9px;
-}
-
-:root[data-theme="light"] {
-    color-scheme: light;
-    --bg: #eef1f6;
-    --bg-glow: #dfe7f3;
-    --surface: #ffffff;
-    --surface-strong: #e4e9f1;
-    --hover: #e9eef5;
-    --border: #d5dbe5;
-    --border-strong: #c3cbd8;
-    --divider: #dde2ea;
-    --header-bg: rgba(255, 255, 255, 0.95);
-    --shadow: rgba(15, 23, 42, 0.14);
-    --hero-border: #d5dbe5;
-    --hero-from: rgba(223, 231, 243, 0.9);
-    --hero-to: rgba(255, 255, 255, 0.95);
-    --text: #11151c;
-    --text-soft: #3f4a5a;
-    --text-muted: #4a5566;
-    --text-button: #2b3442;
-    --eyebrow: #3d5a8a;
-    --button-bg: #1d2634;
-    --button-text: #f4f7fb;
-    --button-hover: #11151c;
-}
-
-@media (prefers-color-scheme: light) {
-    :root:not([data-theme]) {
-        color-scheme: light;
-        --bg: #eef1f6;
-        --bg-glow: #dfe7f3;
-        --surface: #ffffff;
-        --surface-strong: #e4e9f1;
-        --hover: #e9eef5;
-        --border: #d5dbe5;
-        --border-strong: #c3cbd8;
-        --divider: #dde2ea;
-        --header-bg: rgba(255, 255, 255, 0.95);
-        --shadow: rgba(15, 23, 42, 0.14);
-        --hero-border: #d5dbe5;
-        --hero-from: rgba(223, 231, 243, 0.9);
-        --hero-to: rgba(255, 255, 255, 0.95);
-        --text: #11151c;
-        --text-soft: #3f4a5a;
-        --text-muted: #4a5566;
-        --text-button: #2b3442;
-        --eyebrow: #3d5a8a;
-        --button-bg: #1d2634;
-        --button-text: #f4f7fb;
-        --button-hover: #11151c;
-    }
+    --bg: var(--vc-bg);
+    --bg-glow: var(--vc-bg-glow);
+    --surface: var(--vc-surface);
+    --surface-strong: var(--vc-surface-strong);
+    --hover: var(--vc-hover);
+    --border: var(--vc-border);
+    --border-strong: var(--vc-border-button);
+    --divider: var(--vc-divider);
+    --header-bg: var(--vc-header-bg);
+    --shadow: var(--vc-shadow);
+    --hero-border: var(--vc-hero-border);
+    --hero-from: var(--vc-hero-from);
+    --hero-to: var(--vc-hero-to);
+    --text: var(--vc-text);
+    --text-soft: var(--vc-text-soft);
+    --text-muted: var(--vc-text-muted);
+    --text-button: var(--vc-text-button);
+    --eyebrow: var(--vc-eyebrow);
+    --button-bg: var(--vc-button-bg);
+    --button-text: var(--vc-button-text);
+    --button-hover: var(--vc-button-hover);
+    --radius-card: var(--vc-radius-card);
+    --radius-hero: var(--vc-radius-hero);
+    --radius-button: var(--vc-radius-button);
 }
 
 /* ======================================
@@ -107,7 +50,7 @@ body {
     background: radial-gradient(circle at top left, var(--bg-glow) 0%, transparent 35%),
         var(--bg);
     color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--vc-font);
     line-height: 1.6;
 
     min-height: 100vh;
