@@ -1,0 +1,163 @@
+/* ==========================================================================
+ * VaultCauy shared theme
+ *
+ * The one place the core colours, font and corner sizes of all four sites
+ * are defined: vaultcauy.com, jobs.vaultcauy.com (Job Vault), cauygibson.com
+ * and the Homelab Watchdog admin page.
+ *
+ * MASTER COPY: CauyGibson/vaultcauy.com  app/vaultcauy-theme.css
+ * The other repositories hold an identical copy. To change a colour, edit the
+ * master copy, then run  scripts/sync-theme.sh  in the vaultcauy.com repo to
+ * copy it into the others, and commit each repository.
+ *
+ * Dark is the default. Light applies when the device prefers light, unless a
+ * site's theme switch has set data-theme (or data-jv-theme on Job Vault) on
+ * <html> to "light" or "dark".
+ *
+ * Tokens:
+ *   --vc-bg              page background
+ *   --vc-bg-glow         soft glow in the top-left corner
+ *   --vc-surface         cards and panels
+ *   --vc-surface-raised  panels inside cards
+ *   --vc-surface-strong  selected items, avatar backgrounds
+ *   --vc-input           form fields
+ *   --vc-hover           hover backgrounds
+ *   --vc-border          card borders
+ *   --vc-border-strong   stronger borders (inputs, open cards)
+ *   --vc-border-button   outlined buttons
+ *   --vc-divider         lines between rows and under the top bar
+ *   --vc-header-bg       sticky top bar
+ *   --vc-shadow          drop shadows
+ *   --vc-hero-border     welcome card border
+ *   --vc-hero-from       welcome card gradient start
+ *   --vc-hero-to         welcome card gradient end
+ *   --vc-text            main text
+ *   --vc-text-soft       paragraph text
+ *   --vc-text-muted      secondary text, labels
+ *   --vc-text-subtle     least important text
+ *   --vc-text-button     text on outlined buttons and nav links
+ *   --vc-text-strong     hovered nav and menu text
+ *   --vc-eyebrow         small uppercase labels; also the accent colour
+ *   --vc-accent-text     accent-coloured links
+ *   --vc-accent-soft     accent-tinted backgrounds
+ *   --vc-button-bg       primary button
+ *   --vc-button-text     primary button text
+ *   --vc-button-hover    primary button hover
+ *   --vc-status-up       online / success
+ *   --vc-status-down     offline / error
+ *   --vc-status-warn     warning
+ * ======================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --vc-font: Arial, Helvetica, sans-serif;
+  --vc-radius-card: 14px;
+  --vc-radius-hero: 20px;
+  --vc-radius-button: 9px;
+
+  --vc-bg:             #080b11;
+  --vc-bg-glow:        #172033;
+  --vc-surface:        #10151e;
+  --vc-surface-raised: #141b26;
+  --vc-surface-strong: #1d2634;
+  --vc-input:          #0b1018;
+  --vc-hover:          #161d28;
+  --vc-border:         #222b39;
+  --vc-border-strong:  #303b4e;
+  --vc-border-button:  #303a4b;
+  --vc-divider:        #202735;
+  --vc-header-bg:      rgba(8, 12, 18, 0.95);
+  --vc-shadow:         rgba(0, 0, 0, 0.45);
+  --vc-hero-border:    #232c3a;
+  --vc-hero-from:      rgba(34, 48, 72, 0.8);
+  --vc-hero-to:        rgba(15, 20, 29, 0.9);
+  --vc-text:           #f4f7fb;
+  --vc-text-soft:      #9ba7b8;
+  --vc-text-muted:     #8491a4;
+  --vc-text-subtle:    #7f8b9d;
+  --vc-text-button:    #bec7d4;
+  --vc-text-strong:    #ffffff;
+  --vc-eyebrow:        #8297b9;
+  --vc-accent-text:    #a9bde0;
+  --vc-accent-soft:    rgba(130, 151, 185, 0.16);
+  --vc-button-bg:      #e8edf5;
+  --vc-button-text:    #11151c;
+  --vc-button-hover:   #ffffff;
+  --vc-status-up:      #4dbe7d;
+  --vc-status-down:    #dc4b4b;
+  --vc-status-warn:    #d8b84a;
+}
+
+:root[data-theme='light'],
+:root[data-jv-theme='light'] {
+  color-scheme: light;
+  --vc-bg:             #eef1f6;
+  --vc-bg-glow:        #dfe7f3;
+  --vc-surface:        #ffffff;
+  --vc-surface-raised: #f6f8fb;
+  --vc-surface-strong: #e4e9f1;
+  --vc-input:          #ffffff;
+  --vc-hover:          #e9eef5;
+  --vc-border:         #d5dbe5;
+  --vc-border-strong:  #c3cbd8;
+  --vc-border-button:  #c3cbd8;
+  --vc-divider:        #dde2ea;
+  --vc-header-bg:      rgba(255, 255, 255, 0.95);
+  --vc-shadow:         rgba(15, 23, 42, 0.14);
+  --vc-hero-border:    #d5dbe5;
+  --vc-hero-from:      rgba(223, 231, 243, 0.9);
+  --vc-hero-to:        rgba(255, 255, 255, 0.95);
+  --vc-text:           #11151c;
+  --vc-text-soft:      #3f4a5a;
+  --vc-text-muted:     #4a5566;
+  --vc-text-subtle:    #526073;
+  --vc-text-button:    #2b3442;
+  --vc-text-strong:    #11151c;
+  --vc-eyebrow:        #3d5a8a;
+  --vc-accent-text:    #2f4a78;
+  --vc-accent-soft:    rgba(61, 90, 138, 0.10);
+  --vc-button-bg:      #1d2634;
+  --vc-button-text:    #f4f7fb;
+  --vc-button-hover:   #11151c;
+  --vc-status-up:      #2f9e62;
+  --vc-status-down:    #d03c3c;
+  --vc-status-warn:    #c29a1f;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]):not([data-jv-theme]) {
+    color-scheme: light;
+    --vc-bg:             #eef1f6;
+    --vc-bg-glow:        #dfe7f3;
+    --vc-surface:        #ffffff;
+    --vc-surface-raised: #f6f8fb;
+    --vc-surface-strong: #e4e9f1;
+    --vc-input:          #ffffff;
+    --vc-hover:          #e9eef5;
+    --vc-border:         #d5dbe5;
+    --vc-border-strong:  #c3cbd8;
+    --vc-border-button:  #c3cbd8;
+    --vc-divider:        #dde2ea;
+    --vc-header-bg:      rgba(255, 255, 255, 0.95);
+    --vc-shadow:         rgba(15, 23, 42, 0.14);
+    --vc-hero-border:    #d5dbe5;
+    --vc-hero-from:      rgba(223, 231, 243, 0.9);
+    --vc-hero-to:        rgba(255, 255, 255, 0.95);
+    --vc-text:           #11151c;
+    --vc-text-soft:      #3f4a5a;
+    --vc-text-muted:     #4a5566;
+    --vc-text-subtle:    #526073;
+    --vc-text-button:    #2b3442;
+    --vc-text-strong:    #11151c;
+    --vc-eyebrow:        #3d5a8a;
+    --vc-accent-text:    #2f4a78;
+    --vc-accent-soft:    rgba(61, 90, 138, 0.10);
+    --vc-button-bg:      #1d2634;
+    --vc-button-text:    #f4f7fb;
+    --vc-button-hover:   #11151c;
+    --vc-status-up:      #2f9e62;
+    --vc-status-down:    #d03c3c;
+    --vc-status-warn:    #c29a1f;
+  }
+}
